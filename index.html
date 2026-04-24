@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💖 Love Page</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+/* الباسورد */
+.login {
+    margin-top: 100px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 6px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* المحتوى */
+#content {
+    display: none;
+}
+
+/* الفيديو الكبير */
+.mainVideo {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+}
+
+/* الفيديو الصغير */
+.smallBox {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255,77,109,0.6);
+}
+
+/* الفيديو جوه */
+.smallBox video, .smallBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* زرار تقليب */
+.switchBtn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* زرار ريكورد */
+.musicBtn {
+    position: fixed;
+    right: 10px;
+    top: 50%;
+    font-size: 30px;
+    cursor: pointer;
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- باسورد -->
+<div class="login">
+    <h3>🔐 ادخل الباسورد</h3>
+    <input type="password" id="pass">
+    <button onclick="check()">دخول</button>
+    <p id="msg"></p>
+</div>
+
+<!-- المحتوى -->
+<div id="content">
+
+    <!-- فيديو خلفية -->
+    <video class="mainVideo" autoplay muted loop>
+        <source src="bg.mp4">
+    </video>
+
+    <!-- زرار ريكورد -->
+    <div class="musicBtn" onclick="toggleMusic()">🎵</div>
+
+    <!-- الفيديو الصغير -->
+    <div class="smallBox" id="mediaBox"></div>
+
+    <!-- زرار تقليب -->
+    <button class="switchBtn" onclick="nextMedia()">التالي ➡️</button>
+
+</div>
+
+<!-- الصوت -->
+<audio id="music" loop>
+  <source src="song.mp3">
+</audio>
+
+<script>
+
+let index = 0;
+
+/* الميديا */
+let mediaList = [
+    {type: "video", src: "video1.mp4"},
+    {type: "video", src: "video2.mp4"},
+    {type: "img", src: "photo1.jpg"},
+    {type: "img", src: "photo2.jpg"}
+];
+
+let box = document.getElementById("mediaBox");
+let music = document.getElementById("music");
+
+/* باسورد */
+function check(){
+    let p = document.getElementById("pass").value;
+
+    if(p === "نيره"){
+        document.querySelector(".login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+
+        music.play();
+        showMedia();
+
+    } else {
+        document.getElementById("msg").innerText = "❌ غلط";
+    }
+}
+
+/* عرض الميديا */
+function showMedia(){
+    box.innerHTML = "";
+
+    let item = mediaList[index];
+
+    if(item.type === "video"){
+        let v = document.createElement("video");
+        v.src = item.src;
+        v.autoplay = true;
+        v.loop = true;
+        v.controls = true;
+        box.appendChild(v);
+    } else {
+        let img = document.createElement("img");
+        img.src = item.src;
+        box.appendChild(img);
+    }
+}
+
+/* تقليب */
+function nextMedia(){
+    index++;
+    if(index >= mediaList.length) index = 0;
+    showMedia();
+}
+
+/* صوت */
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+</script>
+
+</body>
+</html>
